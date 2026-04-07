@@ -140,6 +140,8 @@ const TICKETS = [
     { id: 6, emoji: '💆', titulo: 'Vale por un masaje', desc: '20 minutos del mejor intento de masaje.', whatsapp: 'Vale por un masaje 💆 — ¡te espero lista!' },
 ];
 
+const FECHA_HABILITACION_TICKETS = new Date(2026, 3, 12, 12, 0, 0, 0);
+
 // Tu número de WhatsApp (con código de país, sin + ni espacios)
 const WA_NUMERO = '56985125569'; // ← CAMBIA ESTO por tu número real
 
@@ -156,15 +158,58 @@ function marcarUsado(id) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(usados));
 }
 
+function ticketsHabilitados() {
+    return Date.now() >= FECHA_HABILITACION_TICKETS.getTime();
+}
+
+function formatearCuentaRegresiva(msRestantes) {
+    if (msRestantes <= 0) return 'Tickets habilitados.';
+
+    const totalSegundos = Math.floor(msRestantes / 1000);
+    const dias = Math.floor(totalSegundos / 86400);
+    const horas = Math.floor((totalSegundos % 86400) / 3600);
+    const minutos = Math.floor((totalSegundos % 3600) / 60);
+    const segundos = totalSegundos % 60;
+
+    const partes = [
+        `${dias}d`,
+        `${String(horas).padStart(2, '0')}h`,
+        `${String(minutos).padStart(2, '0')}m`,
+        `${String(segundos).padStart(2, '0')}s`,
+    ];
+
+    return `Se habilitan en ${partes.join(' ')}`;
+}
+
+function actualizarEstadoTickets() {
+    const estado = document.getElementById('tickets-estado');
+    const contador = document.getElementById('tickets-countdown');
+    const habilitados = ticketsHabilitados();
+
+    if (estado) {
+        estado.textContent = habilitados
+            ? 'Tickets habilitados.'
+            : 'Bloqueados hasta el 12 de abril a las 12:00.';
+    }
+
+    if (contador) {
+        contador.textContent = habilitados
+            ? 'Ya puedes canjearlos.'
+            : formatearCuentaRegresiva(FECHA_HABILITACION_TICKETS.getTime() - Date.now());
+    }
+}
+
 function renderTickets() {
     const grid = document.getElementById('tickets-grid');
     if (!grid) return;
     const usados = getUsados();
+    const habilitados = ticketsHabilitados();
 
     grid.innerHTML = TICKETS.map(t => {
         const usado = usados.includes(t.id);
+        const bloqueado = !habilitados;
         return `
-        <article class="itin-card cupon-card ${usado ? 'opacity-50 grayscale' : ''}" data-delay="${(t.id - 1) * 120}">
+        <article class="itin-card cupon-card ${usado ? 'opacity-50 grayscale' : ''} ${bloqueado ? 'cupon-card-bloqueada' : ''}" data-delay="${(t.id - 1) * 120}">
             
             <div class="cupon-stub">
                 <div class="text-4xl mb-2 drop-shadow-sm transform transition-transform hover:scale-110">${t.emoji}</div>
@@ -184,11 +229,18 @@ function renderTickets() {
                 </div>
                 
                 <div class="mt-4">
-                    ${!usado
-                ? `<button onclick="abrirModalTicket(${t.id})" class="rounded-full px-6 py-2 text-xs font-bold bg-boton text-white hover:scale-105 hover:shadow-lg transition-all cursor-pointer w-full uppercase tracking-wider">
+                    ${bloqueado
+                ? `<button disabled class="rounded-full px-6 py-2 text-xs font-bold bg-titulo/30 text-white/70 cursor-not-allowed w-full uppercase tracking-wider">
+                            Bloqueado
+                           </button>
+                           <p class="mt-2 text-[10px] font-semibold tracking-widest uppercase text-linea/70 text-center">
+                            Disponible pronto
+                           </p>`
+                : !usado
+                    ? `<button onclick="abrirModalTicket(${t.id})" class="rounded-full px-6 py-2 text-xs font-bold bg-boton text-white hover:scale-105 hover:shadow-lg transition-all cursor-pointer w-full uppercase tracking-wider">
                             Canjear ♥
                            </button>`
-                : `<button onclick="reactivarTicket(${t.id})" class="rounded-full px-6 py-2 text-xs font-bold border-2 border-linea text-acento hover:bg-pink-50 transition-all cursor-pointer w-full uppercase tracking-wider">
+                    : `<button onclick="reactivarTicket(${t.id})" class="rounded-full px-6 py-2 text-xs font-bold border-2 border-linea text-acento hover:bg-pink-50 transition-all cursor-pointer w-full uppercase tracking-wider">
                             Reactivar
                            </button>`
             }
@@ -207,6 +259,7 @@ function renderTickets() {
 let ticketActivo = null;
 
 function abrirModalTicket(id) {
+    if (!ticketsHabilitados()) return;
     const t = TICKETS.find(x => x.id === id);
     if (!t) return;
     ticketActivo = id;
@@ -225,6 +278,7 @@ function cerrarModal() {
 }
 
 function reactivarTicket(id) {
+    if (!ticketsHabilitados()) return;
     // 1. Pedir la contraseña con una ventana emergente
     const pin = window.prompt("Alto ahí 🛑\nSolo el administrador puede reactivar tickets.\nIngresa el PIN secreto:");
 
@@ -262,4 +316,17 @@ document.getElementById('ticket-modal')?.addEventListener('click', (e) => {
     if (e.target === e.currentTarget) cerrarModal();
 });
 
-renderTickets();
+let estadoTicketsAnterior = null;
+
+function sincronizarTickets() {
+    const habilitados = ticketsHabilitados();
+    actualizarEstadoTickets();
+
+    if (habilitados !== estadoTicketsAnterior) {
+        estadoTicketsAnterior = habilitados;
+        renderTickets();
+    }
+}
+
+sincronizarTickets();
+setInterval(sincronizarTickets, 1000);

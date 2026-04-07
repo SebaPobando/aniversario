@@ -311,6 +311,21 @@ body {
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
+.tickets-countdown {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.8rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(240, 98, 146, 0.2);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 245, 248, 0.95) 100%);
+    box-shadow: 0 10px 28px rgba(216, 27, 96, 0.08);
+}
+
 .corazones-capa {
     position: absolute;
     inset: 0;
@@ -429,6 +444,14 @@ body {
 
 .cupon-card.opacity-50 {
     filter: saturate(0.76);
+}
+
+.cupon-card-bloqueada {
+    filter: saturate(0.72);
+}
+
+.cupon-card-bloqueada .cupon-stub {
+    opacity: 0.92;
 }
 
 .cupon-card.opacity-50 .cupon-stub {
