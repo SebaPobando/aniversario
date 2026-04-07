@@ -49,7 +49,7 @@
     <!-- ── ESTILOS PERSONALIZADOS ──────────────────────────────────
        Animaciones, variables CSS y reglas que el CDN no cubre.
   ──────────────────────────────────────────────────────────────-->
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body class="font-sans bg-fondo text-titulo antialiased">
@@ -181,7 +181,7 @@
                     <img src="img/foto-3.jpg" alt="Los dos mensos" class="w-full h-40 object-cover" />
                     <div class="px-6 py-5">
                         <span class="text-xs font-semibold tracking-widest uppercase text-acento">Los otros dos</span>
-                        <h3 class="mt-1 text-base font-semibold text-titulo leading-snug">Familia Completa</h3>
+                        <h3 class="mt-1 text-base font-semibold text-titulo leading-snug">Familia completa</h3>
                         <p class="mt-2 text-sm text-parrafo leading-relaxed">Pelos en la ropa, en los pulmones y en los
                             corazones en esta familia.</p>
                     </div>
@@ -198,7 +198,7 @@
                     <img src="img/foto-4.jpg" alt="Aniversario 10 Años" class="w-full h-40 object-cover" />
                     <div class="px-6 py-5">
                         <span class="text-xs font-semibold tracking-widest uppercase text-acento">12 Abril 2025</span>
-                        <h3 class="mt-1 text-base font-semibold text-titulo leading-snug">10 Años Juntos</h3>
+                        <h3 class="mt-1 text-base font-semibold text-titulo leading-snug">10 Años juntos</h3>
                         <p class="mt-2 text-sm text-parrafo leading-relaxed">Una rica oncesita juntitos post Validiva
                             ❤️‍🔥.</p>
                     </div>
@@ -374,7 +374,45 @@
 
     </section><!-- /itinerario -->
 
-    <!-- ════ SECCIÓN 4: CARTA ════ -->
+    <!-- ════ SECCIÓN 4: TICKETS ════ -->
+    <section id="tickets" class="py-24 bg-fondo-tl" aria-label="Tickets canjeables">
+
+        <header class="text-center mb-16 px-6">
+            <p class="text-xs font-normal tracking-widest uppercase text-linea mb-3">Para ti</p>
+            <h2 class="text-3xl md:text-4xl font-semibold text-titulo leading-tight">Tus tickets.</h2>
+            <p class="mt-3 text-sm text-parrafo max-w-xs mx-auto leading-relaxed">
+                Canjeables cuando quieras.
+            </p>
+            <div class="linea-ornamental mt-5"></div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto px-6" id="tickets-grid">
+            <!-- Los tickets se generan con JS -->
+        </div>
+
+        <!-- Modal de confirmación -->
+        <div id="ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-6"
+            style="background:rgba(74,74,74,0.35); backdrop-filter: blur(4px);">
+            <div class="bg-card rounded-2xl shadow-xl max-w-xs w-full p-8 text-center border border-pink-100">
+                <div class="text-3xl mb-4">🎟️</div>
+                <h3 class="text-base font-semibold text-titulo mb-2" id="modal-titulo">¿Canjear este ticket?</h3>
+                <p class="text-sm text-parrafo mb-6" id="modal-desc"></p>
+                <div class="flex gap-3 justify-center">
+                    <button id="modal-cancelar"
+                        class="rounded-full px-6 py-2 text-sm font-semibold border border-linea text-acento hover:bg-pink-50 transition-all cursor-pointer">
+                        Mejor no
+                    </button>
+                    <button id="modal-confirmar"
+                        class="rounded-full px-6 py-2 text-sm font-semibold bg-boton text-white hover:scale-105 hover:shadow-lg transition-all cursor-pointer">
+                        ¡Canjear! ♥
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ════ SECCIÓN 5: CARTA ════ -->
     <section id="carta" class="py-24 bg-fondo text-center" aria-label="Carta de amor">
 
         <header class="mb-16 px-6">
@@ -421,43 +459,6 @@
             </div>
 
         </div>
-    </section>
-    <!-- ════ SECCIÓN 5: TICKETS ════ -->
-    <section id="tickets" class="py-24 bg-fondo-tl" aria-label="Tickets canjeables">
-
-        <header class="text-center mb-16 px-6">
-            <p class="text-xs font-normal tracking-widest uppercase text-linea mb-3">Para ti</p>
-            <h2 class="text-3xl md:text-4xl font-semibold text-titulo leading-tight">Tus tickets.</h2>
-            <p class="mt-3 text-sm text-parrafo max-w-xs mx-auto leading-relaxed">
-                Canjeables cuando quieras. Cada uno llega directo a mi WhatsApp.
-            </p>
-            <div class="linea-ornamental mt-5"></div>
-        </header>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto px-6" id="tickets-grid">
-            <!-- Los tickets se generan con JS -->
-        </div>
-
-        <!-- Modal de confirmación -->
-        <div id="ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-6"
-            style="background:rgba(74,74,74,0.35); backdrop-filter: blur(4px);">
-            <div class="bg-card rounded-2xl shadow-xl max-w-xs w-full p-8 text-center border border-pink-100">
-                <div class="text-3xl mb-4">🎟️</div>
-                <h3 class="text-base font-semibold text-titulo mb-2" id="modal-titulo">¿Canjear este ticket?</h3>
-                <p class="text-sm text-parrafo mb-6" id="modal-desc"></p>
-                <div class="flex gap-3 justify-center">
-                    <button id="modal-cancelar"
-                        class="rounded-full px-6 py-2 text-sm font-semibold border border-linea text-acento hover:bg-pink-50 transition-all cursor-pointer">
-                        Mejor no
-                    </button>
-                    <button id="modal-confirmar"
-                        class="rounded-full px-6 py-2 text-sm font-semibold bg-boton text-white hover:scale-105 hover:shadow-lg transition-all cursor-pointer">
-                        ¡Canjear! ♥
-                    </button>
-                </div>
-            </div>
-        </div>
-
     </section>
 
 

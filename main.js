@@ -121,11 +121,11 @@ function abrirCarta() {
 
 const TICKETS = [
     { id: 1, emoji: '🥩', titulo: 'Vale por preparar la comida hoy', desc: 'Hago el desayuno, almuerzo, once chupalo entonce y cena.', whatsapp: 'Vale por preparar la comida hoy 🥩' },
-    { id: 2, emoji: '🎲', titulo: 'Revancha en Juego de Mesa', desc: 'Una partida donde puedes despicarte y tratar de ganarme', whatsapp: 'Vale por revancha en Juego de Mesa 🎲 — ¡Te voy a termopapear!' },
-    { id: 3, emoji: '🏎️', titulo: 'Paseo en el Subuwu', desc: 'Una vuelta en el Impreza con tu playlist favorita a todo volumen.', whatsapp: 'Paseo en el Subaru 🏎️ — ¡calienta el motor!' },
-    { id: 4, emoji: '🎮', titulo: 'Batalla en la Switch', desc: 'Elegimos el juego y el que pierde hace la once.', whatsapp: 'Vale por Batalla en Switch 🎮 — ¡enciende la consola!' },
-    { id: 5, emoji: '🐈', titulo: 'Día libre de arena', desc: 'Yo me encargo 100% de la caja de la Cookie todo el día.', whatsapp: 'Día libre de arena 🐈 — ¡hoy te toca a ti limpiar!' },
-    { id: 6, emoji: '💆', titulo: 'Vale por un masaje', desc: '20 minutos de masaje de espalda garantizados.', whatsapp: 'Vale por un masaje 💆 — ¡te espero lista!' },
+    { id: 2, emoji: '🎲', titulo: 'Revancha en Juego de Mesa', desc: 'Una partida para que te despiques y trates de ganarme.', whatsapp: 'Vale por revancha en Juego de Mesa 🎲 — ¡Te voy a termopapear!' },
+    { id: 3, emoji: '🍦', titulo: 'Ida a comer helado', desc: 'Nos escapamos por un helado rico y un paseito juntos.', whatsapp: 'Vale por ida a comer helado 🍦 — ¡vamos por algo dulce!' },
+    { id: 4, emoji: '🎮', titulo: 'Batalla en la Switch', desc: 'Elige el juego y el que pierde hace la oncesita.', whatsapp: 'Vale por Batalla en Switch 🎮 — ¡enciende la consola!' },
+    { id: 5, emoji: '🔥', titulo: 'Noche de regaloneo', desc: 'Vale por una noche de besos largos, abrazos y toda mi atención para ti.', whatsapp: 'Vale por noche de regaloneo 🔥' },
+    { id: 6, emoji: '💆', titulo: 'Vale por un masaje', desc: '20 minutos del mejor intento de masaje.', whatsapp: 'Vale por un masaje 💆 — ¡te espero lista!' },
 ];
 
 // Tu número de WhatsApp (con código de país, sin + ni espacios)
@@ -156,7 +156,7 @@ function renderTickets() {
             
             <div class="cupon-stub">
                 <div class="text-4xl mb-2 drop-shadow-sm transform transition-transform hover:scale-110">${t.emoji}</div>
-                <span class="text-[10px] font-bold tracking-widest uppercase text-acento text-center opacity-80 mt-1">
+                <span class="text-[10px] font-bold tracking-widest uppercase text-white text-center opacity-85 mt-1">
                     TICKET<br>#00${t.id}
                 </span>
             </div>
