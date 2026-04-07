@@ -1,0 +1,279 @@
+/* ================================================================
+   styles.css — Aniversario 11 años
+   Contiene: variables CSS, animaciones personalizadas y
+   reglas que Tailwind CDN no puede generar dinámicamente.
+   ================================================================ */
+
+
+/* ── 1. VARIABLES GLOBALES ──────────────────────────────────────
+   Tokens de diseño centralizados. Si cambias un color aquí,
+   se propaga a todo el proyecto automáticamente.
+──────────────────────────────────────────────────────────────── */
+:root {
+    --color-fondo: #FFF5F7;
+    /* Fondo hero e itinerario */
+    --color-fondo-tl: #FFFDFE;
+    /* Fondo timeline */
+    --color-card: #FFFFFF;
+    /* Fondo tarjetas */
+    --color-linea: #F06292;
+    /* Rosa chicle — línea, nodos, bordes hover */
+    --color-acento: #D81B60;
+    /* Fucsia — fechas, iconos, acentos */
+    --color-titulo: #4A4A4A;
+    /* Gris oscuro — títulos */
+    --color-parrafo: #71717A;
+    /* Gris medio — párrafos */
+    --color-boton: #F06292;
+    --color-boton-hover: #E53878;
+
+    --font-base: 'Montserrat', sans-serif;
+
+    --shadow-card: 0 4px 24px 0 rgba(240, 98, 146, 0.08);
+    --shadow-card-hover: 0 12px 40px 0 rgba(240, 98, 146, 0.18);
+    --transition-base: 0.3s ease;
+}
+
+
+/* ── 2. RESET Y BASE ────────────────────────────────────────────
+   Aplica Montserrat globalmente y establece el color
+   de texto por defecto para todos los elementos.
+──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-base);
+    color: var(--color-titulo);
+    background-color: var(--color-fondo);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ── 3. ANIMACIONES KEYFRAMES ───────────────────────────────────
+   Definidas aquí para poder referenciarlas tanto desde CSS
+   puro como desde la configuración de Tailwind.
+──────────────────────────────────────────────────────────────── */
+
+/* Entrada del H1 hero: fundido + deslizamiento hacia arriba */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Pulso suave para los nodos del timeline */
+@keyframes nodoPulso {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(240, 98, 146, 0.45);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(240, 98, 146, 0);
+    }
+}
+
+/* Latido del corazón decorativo en el H1 */
+@keyframes latido {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+
+/* ── 4. HERO — Clases de animación ─────────────────────────────*/
+
+/* El H1 arranca invisible y se anima al cargar la página */
+.hero-titulo {
+    animation: fadeSlideUp 0.8s ease-out 0.3s both;
+}
+
+/* Corazón palpitante dentro del H1 */
+.corazon {
+    display: inline-block;
+    animation: latido 1.8s ease-in-out infinite;
+    color: var(--color-acento);
+}
+
+/* Elementos secundarios del hero animados por JS (IntersectionObserver) */
+.anim-entrada {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.anim-entrada.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Línea ornamental degradada (hero y secciones) */
+.linea-ornamental {
+    width: 48px;
+    height: 1.5px;
+    background: linear-gradient(to right,
+            transparent,
+            var(--color-acento),
+            transparent);
+    margin: 0 auto;
+}
+
+
+/* ── 5. TIMELINE — Clases de animación y decoración ────────────*/
+
+/* Estado inicial de las tarjetas del timeline (pre-scroll) */
+.tl-card {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+
+.tl-card.tl-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Nodo pulsante sobre la línea vertical */
+.tl-nodo {
+    animation: nodoPulso 2.4s ease-in-out infinite;
+}
+
+/* Placeholder de imagen con cuadrícula sutil */
+.img-placeholder {
+    background-color: #F9F0F3;
+    background-image:
+        linear-gradient(rgba(240, 98, 146, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240, 98, 146, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* Conector horizontal (línea que une nodo ↔ tarjeta) — Desktop */
+.tl-conector {
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 1.5px;
+}
+
+.tl-conector-izq {
+    right: -40px;
+    background: linear-gradient(to left, var(--color-linea), rgba(240, 98, 146, 0.15));
+}
+
+.tl-conector-der {
+    left: -40px;
+    background: linear-gradient(to right, var(--color-linea), rgba(240, 98, 146, 0.15));
+}
+
+
+/* ── 6. ITINERARIO — Hover de tarjetas ─────────────────────────
+   La transformación y sombra se aplican desde CSS para
+   un control más preciso que las clases arbitrarias de Tailwind.
+──────────────────────────────────────────────────────────────── */
+.itinerario-card {
+    transition:
+        transform var(--transition-base),
+        box-shadow var(--transition-base),
+        border-color var(--transition-base);
+    box-shadow: var(--shadow-card);
+}
+
+.itinerario-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-linea) !important;
+}
+
+/* Icono contenedor: fondo rosa pálido que intensifica en hover */
+.itinerario-icono {
+    transition: background-color var(--transition-base);
+}
+
+.itinerario-card:hover .itinerario-icono {
+    background-color: #FCE4EC;
+}
+
+/* Animación de entrada del itinerario (mismo patrón que el hero) */
+.itin-card {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.itin-card.itin-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sobre-solapa {
+    width: 100%;
+    height: 90px;
+    background: #F06292;
+    opacity: 0.85;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+.sobre-solapa.abierta {
+    transform: rotateX(180deg);
+    opacity: 0;
+}
+
+.sobre-linea-izq {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    height: 60%;
+    border-right: 1px solid rgba(240, 98, 146, 0.2);
+    border-top: 1px solid rgba(240, 98, 146, 0.2);
+    border-radius: 0 16px 0 0;
+}
+
+.sobre-linea-der {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50%;
+    height: 60%;
+    border-left: 1px solid rgba(240, 98, 146, 0.2);
+    border-top: 1px solid rgba(240, 98, 146, 0.2);
+    border-radius: 16px 0 0 0;
+}
+
+.carta-contenido {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+}
+
+.carta-contenido.visible {
+    max-height: 800px;
+    opacity: 1;
+}

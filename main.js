@@ -1,0 +1,253 @@
+/* ================================================================
+   main.js — Aniversario 11 años
+   Responsabilidades:
+     1. Animaciones de entrada del Hero (elementos secundarios)
+     2. Animaciones de entrada del Timeline al hacer scroll
+     3. Animaciones de entrada del Itinerario al hacer scroll
+   Patrón: IntersectionObserver + data-delay para stagger effect
+   ================================================================ */
+
+'use strict';
+
+
+/* ── UTILIDAD: createObserver ───────────────────────────────────
+   Fábrica de IntersectionObservers reutilizable.
+
+   @param {string} selector     — Selector CSS de los elementos a observar
+   @param {string} activeClass  — Clase CSS que activa la animación visible
+   @param {number} threshold    — % del elemento visible para disparar (0–1)
+
+   Cada elemento puede tener un atributo [data-delay] (en ms) para
+   escalonar las entradas y crear el efecto de cascada.
+──────────────────────────────────────────────────────────────── */
+function createObserver(selector, activeClass, threshold = 0.12) {
+    const elements = document.querySelectorAll(selector);
+    if (!elements.length) return; /* Salida segura si la sección no existe */
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+
+                const el = entry.target;
+                const delay = parseInt(el.dataset.delay, 10) || 0;
+
+                /* Esperamos el delay y luego añadimos la clase visible */
+                setTimeout(() => el.classList.add(activeClass), delay);
+
+                /* Una vez animado, dejamos de observar para ahorrar recursos */
+                observer.unobserve(el);
+            });
+        },
+        { threshold }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+}
+
+
+
+/* ── 1. HERO — Elementos secundarios (fecha, separador, párrafo, botón) ──
+   El H1 se anima con CSS puro (clase .hero-titulo + @keyframes fadeSlideUp).
+   El resto usa JS para poder escalonar los delays individualmente.
+──────────────────────────────────────────────────────────────── */
+createObserver('.anim-entrada', 'visible', 0.1);
+
+
+/* ── 2. TIMELINE — Tarjetas al hacer scroll ─────────────────────
+   threshold 0.15 → la tarjeta debe tener al menos 15% visible.
+   Delays escalonados: 0ms / 150ms / 300ms / 450ms / 600ms.
+──────────────────────────────────────────────────────────────── */
+createObserver('.tl-card', 'tl-visible', 0.15);
+
+
+/* ── 3. ITINERARIO — Tarjetas al hacer scroll ───────────────────
+   threshold 0.12 → un poco más temprano para pantallas pequeñas.
+   Delays: 0ms / 180ms / 360ms.
+──────────────────────────────────────────────────────────────── */
+createObserver('.itin-card', 'itin-visible', 0.12);
+
+
+/* ── 4. BOTÓN HERO — Scroll suave a la siguiente sección ────────
+   Busca el botón del hero y, si existe, enlaza el click
+   con un scroll suave hacia #timeline.
+──────────────────────────────────────────────────────────────── */
+const btnHero = document.getElementById('btn-hero');
+if (btnHero) {
+    btnHero.addEventListener('click', () => {
+        const destino = document.getElementById('timeline');
+        if (destino) {
+            destino.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+}
+
+/* ── 5. CARTA — Abrir sobre al hacer click ──────────────────── */
+function abrirCarta() {
+    const solapa = document.getElementById('solapa');
+    const contenido = document.getElementById('carta-contenido');
+    const sobre = document.getElementById('sobre');
+    if (!solapa || !contenido) return;
+
+    const estaAbierta = contenido.classList.contains('visible');
+
+    if (estaAbierta) {
+        // Cerrar
+        contenido.classList.remove('visible');
+        solapa.classList.remove('abierta');
+        sobre.style.cursor = 'pointer';
+        document.getElementById('hint-sobre').textContent = 'Toca para abrir';
+        // Volver a aplicar el estilo oculto tras la transición
+        setTimeout(() => {
+            if (!contenido.classList.contains('visible')) {
+                contenido.style.maxHeight = '0';
+                contenido.style.opacity = '0';
+                contenido.style.overflow = 'hidden';
+            }
+        }, 700); // coincide con la duración de la transición
+    } else {
+        // Abrir
+        solapa.classList.add('abierta');
+        document.getElementById('hint-sobre').textContent = 'Toca para cerrar';
+        setTimeout(() => {
+            contenido.removeAttribute('style');
+            contenido.classList.add('visible');
+            sobre.style.cursor = 'pointer';
+        }, 450);
+    }
+}
+
+/* ── 6. TICKETS — Sistema de tickets canjeables ─────────────── */
+
+const TICKETS = [
+    { id: 1, emoji: '🥩', titulo: 'Vale por preparar la comida hoy', desc: 'Hago el desayuno, almuerzo, once chupalo entonce y cena.', whatsapp: 'Vale por preparar la comida hoy 🥩' },
+    { id: 2, emoji: '🎲', titulo: 'Revancha en Juego de Mesa', desc: 'Una partida donde puedes despicarte y tratar de ganarme', whatsapp: 'Vale por revancha en Juego de Mesa 🎲 — ¡Te voy a termopapear!' },
+    { id: 3, emoji: '🏎️', titulo: 'Paseo en el Subuwu', desc: 'Una vuelta en el Impreza con tu playlist favorita a todo volumen.', whatsapp: 'Paseo en el Subaru 🏎️ — ¡calienta el motor!' },
+    { id: 4, emoji: '🎮', titulo: 'Batalla en la Switch', desc: 'Elegimos el juego y el que pierde hace la once.', whatsapp: 'Vale por Batalla en Switch 🎮 — ¡enciende la consola!' },
+    { id: 5, emoji: '🐈', titulo: 'Día libre de arena', desc: 'Yo me encargo 100% de la caja de la Cookie todo el día.', whatsapp: 'Día libre de arena 🐈 — ¡hoy te toca a ti limpiar!' },
+    { id: 6, emoji: '💆', titulo: 'Vale por un masaje', desc: '20 minutos de masaje de espalda garantizados.', whatsapp: 'Vale por un masaje 💆 — ¡te espero lista!' },
+];
+
+// Tu número de WhatsApp (con código de país, sin + ni espacios)
+const WA_NUMERO = '56985125569'; // ← CAMBIA ESTO por tu número real
+
+const STORAGE_KEY = 'tickets_usados_v1';
+
+function getUsados() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { return []; }
+}
+
+function marcarUsado(id) {
+    const usados = getUsados();
+    if (!usados.includes(id)) usados.push(id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(usados));
+}
+
+function renderTickets() {
+    const grid = document.getElementById('tickets-grid');
+    if (!grid) return;
+    const usados = getUsados();
+
+    grid.innerHTML = TICKETS.map(t => {
+        const usado = usados.includes(t.id);
+        return `
+        <article class="itin-card cupon-card ${usado ? 'opacity-50 grayscale' : ''}" data-delay="${(t.id - 1) * 120}">
+            
+            <div class="cupon-stub">
+                <div class="text-4xl mb-2 drop-shadow-sm transform transition-transform hover:scale-110">${t.emoji}</div>
+                <span class="text-[10px] font-bold tracking-widest uppercase text-acento text-center opacity-80 mt-1">
+                    TICKET<br>#00${t.id}
+                </span>
+            </div>
+
+            <div class="cupon-divisor"></div>
+
+            <div class="cupon-info">
+                ${usado ? `<span class="absolute top-4 right-4 text-[9px] font-bold tracking-widest uppercase text-linea bg-pink-50 border border-pink-100 rounded-full px-2 py-1">Canjeado</span>` : ''}
+                
+                <div class="flex flex-col gap-1 flex-1">
+                    <h3 class="text-lg font-semibold text-titulo leading-snug pr-12">${t.titulo}</h3>
+                    <p class="text-sm text-parrafo leading-relaxed mt-1">${t.desc}</p>
+                </div>
+                
+                <div class="mt-4">
+                    ${!usado
+                ? `<button onclick="abrirModalTicket(${t.id})" class="rounded-full px-6 py-2 text-xs font-bold bg-boton text-white hover:scale-105 hover:shadow-lg transition-all cursor-pointer w-full uppercase tracking-wider">
+                            Canjear ♥
+                           </button>`
+                : `<button onclick="reactivarTicket(${t.id})" class="rounded-full px-6 py-2 text-xs font-bold border-2 border-linea text-acento hover:bg-pink-50 transition-all cursor-pointer w-full uppercase tracking-wider">
+                            Reactivar
+                           </button>`
+            }
+                </div>
+            </div>
+        </article>`;
+    }).join('');
+
+    // Reanimar las tarjetas
+    createObserver('.itin-card:not(.itin-visible)', 'itin-visible', 0.12);
+    document.querySelectorAll('.itin-card').forEach(el => {
+        setTimeout(() => el.classList.add('itin-visible'), parseInt(el.dataset.delay) || 0);
+    });
+}
+
+let ticketActivo = null;
+
+function abrirModalTicket(id) {
+    const t = TICKETS.find(x => x.id === id);
+    if (!t) return;
+    ticketActivo = id;
+    document.getElementById('modal-titulo').textContent = t.titulo;
+    document.getElementById('modal-desc').textContent = t.desc;
+    const modal = document.getElementById('ticket-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
+function cerrarModal() {
+    const modal = document.getElementById('ticket-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    ticketActivo = null;
+}
+
+function reactivarTicket(id) {
+    // 1. Pedir la contraseña con una ventana emergente
+    const pin = window.prompt("Alto ahí 🛑\nSolo el administrador puede reactivar tickets.\nIngresa el PIN secreto:");
+
+    // 2. Comprobar si la contraseña es correcta (cambia '1204' por lo que quieras)
+    if (pin === '1204') {
+        const usados = getUsados().filter(x => x !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(usados));
+        renderTickets();
+        alert("¡Ticket reactivado con éxito, jefe! 🫡");
+    } else if (pin !== null) {
+        // 3. Si escribió algo mal (y no le dio al botón de cancelar)
+        alert("PIN incorrecto. ¡Intento de trampa detectado! 🚨");
+    }
+}
+
+// Botones del modal
+document.getElementById('modal-cancelar')?.addEventListener('click', cerrarModal);
+
+document.getElementById('modal-confirmar')?.addEventListener('click', () => {
+    if (!ticketActivo) return;
+    const t = TICKETS.find(x => x.id === ticketActivo);
+    if (!t) return;
+
+    marcarUsado(t.id);
+    cerrarModal();
+    renderTickets();
+
+    // Abrir WhatsApp con el mensaje
+    const msg = encodeURIComponent(t.whatsapp);
+    window.open(`https://wa.me/${WA_NUMERO}?text=${msg}`, '_blank');
+});
+
+// Cerrar modal al hacer click fuera
+document.getElementById('ticket-modal')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) cerrarModal();
+});
+
+renderTickets();

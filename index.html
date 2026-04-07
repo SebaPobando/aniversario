@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Los Mejores 11 Años</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D81B60'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>" />
+
+    <!-- ── TIPOGRAFÍA ─────────────────────────────────────────────
+       Montserrat pesos 400 (normal), 500 (medium) y 600 (semibold)
+  ──────────────────────────────────────────────────────────────-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- ── TAILWIND CSS CDN ────────────────────────────────────────
+       Play CDN permite extender la config con colores personalizados.
+  ──────────────────────────────────────────────────────────────-->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        /*
+         * Extendemos Tailwind con los tokens de color del proyecto.
+         * Esto permite usar clases como: bg-fondo, text-acento, etc.
+         * Los valores deben coincidir con las variables en styles.css.
+         */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fondo: '#FFF5F7',
+                        'fondo-tl': '#FFFDFE',
+                        card: '#FFFFFF',
+                        linea: '#F06292',
+                        acento: '#D81B60',
+                        titulo: '#4A4A4A',
+                        parrafo: '#71717A',
+                        boton: '#F06292',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- ── ESTILOS PERSONALIZADOS ──────────────────────────────────
+       Animaciones, variables CSS y reglas que el CDN no cubre.
+  ──────────────────────────────────────────────────────────────-->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="font-sans bg-fondo text-titulo antialiased">
+
+
+    <!-- ════════════════════════════════════════════════════════════
+       SECCIÓN 1: HERO
+       h-screen          → ocupa el 100% del alto de la pantalla
+       flex flex-col      → layout vertical con Flexbox
+       items-center       → centra horizontalmente
+       justify-center     → centra verticalmente
+  ════════════════════════════════════════════════════════════ -->
+    <section id="hero" class="h-screen flex flex-col items-center justify-center px-6 text-center bg-fondo"
+        aria-label="Portada de aniversario">
+        <div class="max-w-xl w-full flex flex-col items-center gap-6">
+
+            <!-- Fecha — animación escalonada por JS (delay: 0ms) -->
+            <p class="anim-entrada text-xs font-normal tracking-widest uppercase text-acento" data-delay="0">
+                12 / 04 / 2015
+            </p>
+
+            <!-- Separador ornamental — delay: 150ms -->
+            <div class="anim-entrada linea-ornamental" data-delay="150"></div>
+
+            <!-- H1 — animado por CSS puro (.hero-titulo en styles.css) -->
+            <h1 class="hero-titulo text-4xl md:text-6xl font-semibold leading-tight tracking-tight text-titulo">
+                Once años de nosotros.<span class="corazon ml-2">♥</span>
+            </h1>
+
+            <!-- Párrafo — delay: 400ms -->
+            <p class="anim-entrada text-base font-normal text-titulo/70 max-w-sm leading-relaxed" data-delay="400">
+                Un viaje increíble que volvería a empezar mil veces.
+            </p>
+
+            <!-- Botón CTA — delay: 600ms
+           id="btn-hero" → main.js enlaza el scroll suave a #timeline
+      -->
+            <button id="btn-hero" class="
+          anim-entrada
+          bg-boton text-white
+          rounded-full px-8 py-3
+          text-sm font-semibold tracking-wide
+          transition-all duration-300
+          hover:scale-105 hover:shadow-lg hover:shadow-linea/30
+          active:scale-95
+          focus:outline-none focus:ring-2 focus:ring-acento focus:ring-offset-2
+          cursor-pointer
+        " data-delay="600">
+                Comenzar el viaje ↓
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════════
+       SECCIÓN 2: TIMELINE
+       bg-fondo-tl   → #FFFDFE (blanco con toque cálido)
+       overflow-hidden → evita scroll horizontal por elementos absolutos
+  ════════════════════════════════════════════════════════════ -->
+    <section id="timeline" class="py-24 bg-fondo-tl overflow-hidden" aria-label="Nuestra línea de tiempo">
+
+        <!-- Encabezado de sección -->
+        <header class="text-center mb-20 px-6">
+            <p class="text-xs font-normal tracking-widest uppercase text-linea mb-3">
+                Nuestra historia
+            </p>
+            <h2 class="text-3xl md:text-4xl font-semibold text-titulo leading-tight">
+                Once años, un camino.
+            </h2>
+            <div class="linea-ornamental mt-5"></div>
+        </header>
+
+        <!-- Contenedor relativo para la línea vertical absoluta -->
+        <div class="relative max-w-4xl mx-auto px-6 md:px-10">
+
+            <!-- LÍNEA VERTICAL CENTRAL
+           Móvil:   left-6       → alineada con los nodos izquierdos
+           Desktop: left-1/2     → centrada en el contenedor
+      -->
+            <div class="
+        absolute top-0 bottom-0
+        left-6 md:left-1/2
+        w-px bg-linea opacity-30
+        md:-translate-x-1/2
+      " aria-hidden="true"></div>
+
+
+            <!-- ── HITO 1 — Izquierda (desktop) ──────────────────── -->
+            <div class="relative mb-16 flex items-center justify-start pl-12 md:pl-0 md:justify-end md:pr-12">
+                <div class="tl-nodo absolute left-0 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-linea border-2 border-white shadow-sm z-10"
+                    aria-hidden="true"></div>
+                <div class="hidden md:block tl-conector tl-conector-izq" aria-hidden="true"></div>
+                <article class="tl-card w-full md:w-5/12 bg-card rounded-2xl shadow-lg overflow-hidden" data-delay="0">
+                    <img src="img/foto-1.jpg" alt="Nuestra primera foto juntos" class="w-full h-40 object-cover" />
+                    <div class="px-6 py-5">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-acento">2014</span>
+                        <h3 class="mt-1 text-base font-semibold text-titulo leading-snug">El flechazo inicial</h3>
+                        <p class="mt-2 text-sm text-parrafo leading-relaxed">El primer capítulo de nuestra historia.</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- ── HITO 2 — Derecha (desktop) ────────────────────── -->
+            <div class="relative mb-16 flex items-center justify-start pl-12 md:pl-12 md:justify-start">
+                <div class="tl-nodo absolute left-0 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-linea border-2 border-white shadow-sm z-10"
+                    aria-hidden="true"></div>
+                <div class="hidden md:block tl-conector tl-conector-der" aria-hidden="true"></div>
+                <article class="tl-card w-full md:w-5/12 bg-card rounded-2xl shadow-lg overflow-hidden"
+                    data-delay="150">
+                    <img src="img/foto-2.jpg" alt="La primera nueva integrante" class="w-full h-40 object-cover" />
+                    <div class="px-6 py-5">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-acento">El gato
+                            colo-colo</span>
+                        <h3 class="mt-1 text-base font-semibold text-titulo leading-snug">La llegada de la Cookie</h3>
+                        <p class="mt-2 text-sm text-parrafo leading-relaxed">Cuando pasamos a ser una familia de dos, a
+                            una familia peluda.</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- ── HITO 3 — Izquierda (desktop) ──────────────────── -->
+            <div class="relative mb-16 flex items-center justify-start pl-12 md:pl-0 md:justify-end md:pr-12">
+                <div class="tl-nodo absolute left-0 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-linea border-2 border-white shadow-sm z-10"
+                    aria-hidden="true"></div>
+                <div class="hidden md:block tl-conector tl-conector-izq" aria-hidden="true"></div>
+                <article class="tl-card w-full md:w-5/12 bg-card rounded-2xl shadow-lg overflow-hidden"
+                    data-delay="300">
+                    <img src="img/foto-3.jpg" alt="Los dos mensos" class="w-full h-40 object-cover" />
+                    <div class="px-6 py-5">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-acento">Los otros dos</span>
+                        <h3 class="mt-1 text-base font-semibold text-titulo leading-snug">Familia Completa</h3>
+                        <p class="mt-2 text-sm text-parrafo leading-relaxed">Pelos en la ropa, en los pulmones y en los
+                            corazones en esta familia.</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- ── HITO 4 — Derecha (desktop) ────────────────────── -->
+            <div class="relative mb-16 flex items-center justify-start pl-12 md:pl-12 md:justify-start">
+                <div class="tl-nodo absolute left-0 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-linea border-2 border-white shadow-sm z-10"
+                    aria-hidden="true"></div>
+                <div class="hidden md:block tl-conector tl-conector-der" aria-hidden="true"></div>
+                <article class="tl-card w-full md:w-5/12 bg-card rounded-2xl shadow-lg overflow-hidden"
+                    data-delay="450">
+                    <img src="img/foto-4.jpg" alt="Aniversario 10 Años" class="w-full h-40 object-cover" />
+                    <div class="px-6 py-5">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-acento">12 Abril 2025</span>
+                        <h3 class="mt-1 text-base font-semibold text-titulo leading-snug">10 Años Juntos</h3>
+                        <p class="mt-2 text-sm text-parrafo leading-relaxed">Una rica oncesita juntitos post Validiva
+                            ❤️‍🔥.</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- ── HITO 5 — Izquierda (desktop) — Hito especial ─── -->
+            <div class="relative flex items-center justify-start pl-12 md:pl-0 md:justify-end md:pr-12">
+                <!-- Nodo más grande para el hito futuro -->
+                <div class="tl-nodo absolute left-0 md:left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-acento border-2 border-white shadow-md z-10"
+                    aria-hidden="true"></div>
+                <div class="hidden md:block tl-conector tl-conector-izq" aria-hidden="true"></div>
+                <article
+                    class="tl-card w-full md:w-5/12 bg-card rounded-2xl shadow-lg overflow-hidden border border-pink-100"
+                    data-delay="600">
+                    <img src="img/foto-5.jpg" alt="Nuestra primera foto juntos" class="w-full h-40 object-cover" />
+                    <div class="px-6 py-5">
+                        <span class="text-xs font-semibold tracking-widest uppercase text-acento">El futuro</span>
+                        <h3 class="mt-1 text-base font-semibold text-titulo leading-snug">Nuestra casa en el campo</h3>
+                        <p class="mt-2 text-sm text-parrafo leading-relaxed">El próximo gran sueño que construiremos
+                            juntos.</p>
+                    </div>
+                </article>
+            </div>
+
+        </div><!-- /contenedor timeline -->
+    </section><!-- /timeline -->
+
+
+    <!-- ════════════════════════════════════════════════════════════
+       SECCIÓN 3: EL ITINERARIO DE HOY
+       bg-fondo  → #FFF5F7 (mismo fondo cálido que el hero)
+       py-24     → padding vertical consistente con el timeline
+  ════════════════════════════════════════════════════════════ -->
+    <section id="itinerario" class="py-24 bg-fondo" aria-label="Itinerario del día de aniversario">
+
+        <!-- Encabezado de sección -->
+        <header class="text-center mb-16 px-6">
+            <p class="text-xs font-normal tracking-widest uppercase text-linea mb-3">
+                12 · 04 · 2025
+            </p>
+            <h2 class="text-3xl md:text-4xl font-semibold text-titulo leading-tight">
+                El itinerario de hoy.
+            </h2>
+            <p class="mt-3 text-sm text-parrafo max-w-xs mx-auto leading-relaxed">
+                La sorpresa que planeé para nosotros, paso a paso.
+            </p>
+            <div class="linea-ornamental mt-5"></div>
+        </header>
+
+        <!-- GRID DE TARJETAS
+         grid-cols-1          → 1 columna en móvil
+         md:grid-cols-3       → 3 columnas en desktop
+         gap-6                → separación entre tarjetas
+         max-w-5xl mx-auto    → ancho máximo centrado
+         px-6                 → padding horizontal
+    -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto px-6">
+
+
+            <!-- ── TARJETA 1: Primera Parada ─────────────────────── -->
+            <!--
+        itin-card          → clase para animación de entrada (JS)
+        itinerario-card    → clase para el hover effect (styles.css)
+        border border-transparent → borde invisible que se colorea en hover
+        rounded-2xl        → bordes muy redondeados
+        overflow-hidden    → respeta el border-radius
+      -->
+            <article
+                class="itin-card itinerario-card bg-card rounded-2xl border border-transparent overflow-hidden p-8 flex flex-col gap-5"
+                data-delay="0">
+                <!-- Contenedor del icono
+             itinerario-icono → su fondo cambia en hover (styles.css)
+             w-12 h-12        → tamaño fijo cuadrado
+             rounded-xl       → ligeramente redondeado
+             bg-pink-50       → fondo rosa muy pálido por defecto
+        -->
+                <div
+                    class="itinerario-icono w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center flex-shrink-0">
+                    <!-- Icono: tenedor y cuchillo (restaurante) -->
+                    <svg class="w-6 h-6 text-acento" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 9v3.75m-6 0v-3.75" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l9 6 9-6M3 18l9-6 9 6" />
+                    </svg>
+                </div>
+
+                <!-- Contenido textual -->
+                <div class="flex flex-col gap-2">
+                    <!-- Número de parada -->
+                    <span class="text-xs font-semibold tracking-widest uppercase text-linea">
+                        Parada 01
+                    </span>
+                    <h3 class="text-base font-semibold text-titulo leading-snug">
+                        Primera Parada: Sonesta
+                    </h3>
+                    <p class="text-sm text-parrafo leading-relaxed">
+                        El fiel Subaru nos lleva a cenar al restaurante "El Olivillo"". Un corte premium para mí, pastas
+                        frescas
+                        para ti o algún fish, lo que guste la dama. Hoy no se escatima.
+                    </p>
+                </div>
+            </article>
+
+
+            <!-- ── TARJETA 2: El After en Casa ────────────────────── -->
+            <article
+                class="itin-card itinerario-card bg-card rounded-2xl border border-transparent overflow-hidden p-8 flex flex-col gap-5"
+                data-delay="180">
+                <div
+                    class="itinerario-icono w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center flex-shrink-0">
+                    <!-- Icono: copa / celebración -->
+                    <svg class="w-6 h-6 text-acento" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15M14.25 3.104c.251.023.501.05.75.082M19.8 15l-1.575 1.399a1.125 1.125 0 01-.781.302H6.556a1.125 1.125 0 01-.781-.302L4.2 15m15.6 0H4.2" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75v2.25m-3 0h6" />
+                    </svg>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-linea">
+                        Parada 02
+                    </span>
+                    <h3 class="text-base font-semibold text-titulo leading-snug">
+                        El After en Casa
+                    </h3>
+                    <p class="text-sm text-parrafo leading-relaxed">
+                        Regreso a nuestra base. Habrá Pisco Sour y una tablita de picoteo para lo que viene después.
+                    </p>
+                </div>
+            </article>
+
+
+            <!-- ── TARJETA 3: La Batalla Final ───────────────────── -->
+            <article
+                class="itin-card itinerario-card bg-card rounded-2xl border border-transparent overflow-hidden p-8 flex flex-col gap-5"
+                data-delay="360">
+                <div
+                    class="itinerario-icono w-12 h-12 rounded-xl bg-pink-50 flex items-center justify-center flex-shrink-0">
+                    <!-- Icono: joystick / juegos -->
+                    <svg class="w-6 h-6 text-acento" fill="none" stroke="currentColor" stroke-width="1.8"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 01-.657.643 48.39 48.39 0 01-4.163-.3C5.24 6.19 4.5 7.176 4.5 8.25c0 1.077.738 2.011 1.697 2.397.467.186.988.3 1.528.3h9.55c.54 0 1.061-.114 1.528-.3.959-.386 1.697-1.32 1.697-2.397 0-1.074-.74-2.06-1.73-2.16a48.39 48.39 0 01-4.162.3.64.64 0 01-.658-.643v0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M10.5 18.75a.75.75 0 110-1.5.75.75 0 010 1.5zm3 0a.75.75 0 110-1.5.75.75 0 010 1.5z" />
+                    </svg>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <span class="text-xs font-semibold tracking-widest uppercase text-linea">
+                        Parada 03
+                    </span>
+                    <h3 class="text-base font-semibold text-titulo leading-snug">
+                        La Batalla Final
+                    </h3>
+                    <p class="text-sm text-parrafo leading-relaxed">
+                        Nintendo Switch o juegos de mesa. Veremos quién papea a quién (para variar, lo más probable es
+                        que yo te papee jejeje).
+                    </p>
+                </div>
+            </article>
+
+
+        </div><!-- /grid itinerario -->
+
+        <!-- Mensaje de cierre (firma) -->
+        <p class="text-center mt-14 text-xs tracking-widest uppercase text-linea/60 font-medium">
+            Con amor · 12 de abril de 2025 ♥
+        </p>
+
+    </section><!-- /itinerario -->
+
+    <!-- ════ SECCIÓN 4: CARTA ════ -->
+    <section id="carta" class="py-24 bg-fondo text-center" aria-label="Carta de amor">
+
+        <header class="mb-16 px-6">
+            <p class="text-xs font-normal tracking-widest uppercase text-linea mb-3">Para ti</p>
+            <h2 class="text-3xl md:text-4xl font-semibold text-titulo leading-tight">Una carta.</h2>
+            <div class="linea-ornamental mt-5"></div>
+        </header>
+
+        <div class="max-w-sm mx-auto px-6" style="perspective: 1200px; transform-style: preserve-3d;">
+
+            <div id="sobre" onclick="abrirCarta()" role="button" aria-label="Abrir carta" class="cursor-pointer">
+                <div id="solapa" class="sobre-solapa"></div>
+                <div class="sobre-body border border-linea rounded-b-lg relative overflow-hidden" style="height:180px;">
+                    <div class="sobre-linea-izq"></div>
+                    <div class="sobre-linea-der"></div>
+                    <div
+                        class="sobre-sello absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-pink-50 border border-linea flex items-center justify-center text-2xl transition-transform hover:scale-110">
+                        ♥</div>
+                </div>
+                <p id="hint-sobre" class="mt-3 text-xs tracking-widest uppercase text-linea opacity-70">Toca para abrir
+                </p>
+            </div>
+
+            <div id="carta-contenido" class="carta-contenido" aria-live="polite"
+                style="max-height:0; opacity:0; overflow:hidden;">
+                <div class="bg-card border border-pink-100 rounded-2xl p-10 text-left relative shadow-lg mt-8">
+                    <p class="text-xs font-semibold tracking-widest uppercase text-acento mb-5">Mi amor,</p>
+                    <p class="text-sm text-titulo leading-relaxed mb-4">
+                        Once años no son pocos. Son once inviernos que preferí pasar contigo,
+                        once veranos que fueron más brillantes a tu lado, y miles de días
+                        ordinarios que tú hiciste extraordinarios sin darte cuenta.
+                    </p>
+                    <p class="text-sm text-titulo leading-relaxed mb-4">
+                        Gracias por la Cookie, por los pelos en la ropa y en los pulmones,
+                        por las batallas de Nintendo que claramente gano yo, y por todos los
+                        sueños que todavía nos quedan por construir — empezando por esa casa en el campo.
+                    </p>
+                    <p class="text-sm text-titulo leading-relaxed">
+                        Volvería a elegirte. Hoy, mañana, y en cada uno de los próximos once años.
+                    </p>
+                    <p class="mt-8 text-xs text-parrafo italic">Con todo mi amor — <span
+                            class="text-acento font-semibold not-italic">12 de abril de 2026 ♥</span></p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- ════ SECCIÓN 5: TICKETS ════ -->
+    <section id="tickets" class="py-24 bg-fondo-tl" aria-label="Tickets canjeables">
+
+        <header class="text-center mb-16 px-6">
+            <p class="text-xs font-normal tracking-widest uppercase text-linea mb-3">Para ti</p>
+            <h2 class="text-3xl md:text-4xl font-semibold text-titulo leading-tight">Tus tickets.</h2>
+            <p class="mt-3 text-sm text-parrafo max-w-xs mx-auto leading-relaxed">
+                Canjeables cuando quieras. Cada uno llega directo a mi WhatsApp.
+            </p>
+            <div class="linea-ornamental mt-5"></div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto px-6" id="tickets-grid">
+            <!-- Los tickets se generan con JS -->
+        </div>
+
+        <!-- Modal de confirmación -->
+        <div id="ticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-6"
+            style="background:rgba(74,74,74,0.35); backdrop-filter: blur(4px);">
+            <div class="bg-card rounded-2xl shadow-xl max-w-xs w-full p-8 text-center border border-pink-100">
+                <div class="text-3xl mb-4">🎟️</div>
+                <h3 class="text-base font-semibold text-titulo mb-2" id="modal-titulo">¿Canjear este ticket?</h3>
+                <p class="text-sm text-parrafo mb-6" id="modal-desc"></p>
+                <div class="flex gap-3 justify-center">
+                    <button id="modal-cancelar"
+                        class="rounded-full px-6 py-2 text-sm font-semibold border border-linea text-acento hover:bg-pink-50 transition-all cursor-pointer">
+                        Mejor no
+                    </button>
+                    <button id="modal-confirmar"
+                        class="rounded-full px-6 py-2 text-sm font-semibold bg-boton text-white hover:scale-105 hover:shadow-lg transition-all cursor-pointer">
+                        ¡Canjear! ♥
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ── JAVASCRIPT: lógica de animaciones ──────────────────────
+       Colocado al final del body para que el DOM esté listo.
+       defer no es necesario aquí al estar al final del documento.
+  ──────────────────────────────────────────────────────────────-->
+    <script src="main.js"></script>
+</body>
+
+</html>
