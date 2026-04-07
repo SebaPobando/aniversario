@@ -87,33 +87,45 @@ function abrirCarta() {
     const solapa = document.getElementById('solapa');
     const contenido = document.getElementById('carta-contenido');
     const sobre = document.getElementById('sobre');
-    if (!solapa || !contenido) return;
+    const hint = document.getElementById('hint-sobre');
+    if (!solapa || !contenido || !sobre || !hint) return;
 
     const estaAbierta = contenido.classList.contains('visible');
 
     if (estaAbierta) {
-        // Cerrar
         contenido.classList.remove('visible');
         solapa.classList.remove('abierta');
-        sobre.style.cursor = 'pointer';
-        document.getElementById('hint-sobre').textContent = 'Toca para abrir';
-        // Volver a aplicar el estilo oculto tras la transición
-        setTimeout(() => {
-            if (!contenido.classList.contains('visible')) {
-                contenido.style.maxHeight = '0';
-                contenido.style.opacity = '0';
-                contenido.style.overflow = 'hidden';
-            }
-        }, 700); // coincide con la duración de la transición
+        sobre.classList.remove('abierto');
+        hint.textContent = 'Toca para abrir';
     } else {
-        // Abrir
         solapa.classList.add('abierta');
-        document.getElementById('hint-sobre').textContent = 'Toca para cerrar';
+        sobre.classList.add('abierto');
+        hint.textContent = 'Toca para cerrar';
         setTimeout(() => {
-            contenido.removeAttribute('style');
             contenido.classList.add('visible');
-            sobre.style.cursor = 'pointer';
         }, 450);
+        lanzarCorazones();
+    }
+}
+
+function lanzarCorazones() {
+    const capa = document.getElementById('carta-corazones');
+    if (!capa) return;
+
+    const total = 14;
+
+    for (let i = 0; i < total; i += 1) {
+        const corazon = document.createElement('span');
+        corazon.className = 'corazon-pop';
+        corazon.textContent = i % 4 === 0 ? '♡' : '♥';
+        corazon.style.fontSize = `${12 + Math.random() * 16}px`;
+        corazon.style.setProperty('--drift', `${(Math.random() - 0.5) * 190}px`);
+        corazon.style.setProperty('--lift', `${Math.random() * 95}px`);
+        corazon.style.setProperty('--scale', `${0.9 + Math.random() * 0.7}`);
+        corazon.style.animationDelay = `${i * 45}ms`;
+
+        capa.appendChild(corazon);
+        corazon.addEventListener('animationend', () => corazon.remove(), { once: true });
     }
 }
 

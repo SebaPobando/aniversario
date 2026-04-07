@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Los Mejores 11 Años</title>
+    <title>11 Añitos</title>
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D81B60'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>" />
 
@@ -413,7 +413,7 @@
     </section>
 
     <!-- ════ SECCIÓN 5: CARTA ════ -->
-    <section id="carta" class="py-24 bg-fondo text-center" aria-label="Carta de amor">
+    <section id="carta" class="py-24 bg-fondo text-center overflow-hidden" aria-label="Carta de amor">
 
         <header class="mb-16 px-6">
             <p class="text-xs font-normal tracking-widest uppercase text-linea mb-3">Para ti</p>
@@ -421,7 +421,9 @@
             <div class="linea-ornamental mt-5"></div>
         </header>
 
-        <div class="max-w-sm mx-auto px-6" style="perspective: 1200px; transform-style: preserve-3d;">
+        <div class="carta-escena max-w-sm mx-auto px-6" style="perspective: 1200px; transform-style: preserve-3d;">
+
+            <div id="carta-corazones" class="corazones-capa" aria-hidden="true"></div>
 
             <div id="sobre" onclick="abrirCarta()" role="button" aria-label="Abrir carta" class="cursor-pointer">
                 <div id="solapa" class="sobre-solapa"></div>
@@ -436,24 +438,27 @@
                 </p>
             </div>
 
-            <div id="carta-contenido" class="carta-contenido" aria-live="polite"
-                style="max-height:0; opacity:0; overflow:hidden;">
-                <div class="bg-card border border-pink-100 rounded-2xl p-10 text-left relative shadow-lg mt-8">
-                    <p class="text-xs font-semibold tracking-widest uppercase text-acento mb-5">Mi amor,</p>
+            <div id="carta-contenido" class="carta-contenido" aria-live="polite">
+                <div
+                    class="carta-papel bg-card border border-pink-100 rounded-2xl p-10 text-left relative shadow-lg mt-8">
+                    <p class="text-xs font-semibold tracking-widest uppercase text-acento mb-5">Ñañita hermosa,</p>
                     <p class="text-sm text-titulo leading-relaxed mb-4">
-                        Once años no son pocos. Son once inviernos que preferí pasar contigo,
-                        once veranos que fueron más brillantes a tu lado, y miles de días
-                        ordinarios que tú hiciste extraordinarios sin darte cuenta.
+                        Si miro hacia atrás, nunca imaginé que esa compañera nueva que llegó un día cualquiera
+                        terminaría siendo la persona más importante de mi vida. Partimos compitiendo por notas,
+                        cruzando palabras solo por tareas y sin darme cuenta, terminé encontrando en ti todo lo que
+                        nunca supe
+                        que buscaba.
                     </p>
                     <p class="text-sm text-titulo leading-relaxed mb-4">
-                        Gracias por la Cookie, por los pelos en la ropa y en los pulmones,
-                        por las batallas de Nintendo que claramente gano yo, y por todos los
-                        sueños que todavía nos quedan por construir — empezando por esa casa en el campo.
+                        Hemos crecido juntos, cambiado, caído y levantado más de una vez, pero siempre eligiéndonos.
+                        Gracias por quedarte en los momentos difíciles, por creer en mí incluso cuando yo no podía,
+                        y por ser ese lugar seguro al que siempre quiero volver.
                     </p>
                     <p class="text-sm text-titulo leading-relaxed">
-                        Volvería a elegirte. Hoy, mañana, y en cada uno de los próximos once años.
+                        No sé qué nos espera más adelante, pero sí sé algo: si es contigo, vale completamente la pena.
+                        Te elegiría en esta vida y en todas las que vengan.
                     </p>
-                    <p class="mt-8 text-xs text-parrafo italic">Con todo mi amor — <span
+                    <p class="mt-8 text-xs text-parrafo italic">Tulaliloo Ti Amo :3 — <span
                             class="text-acento font-semibold not-italic">12 de abril de 2026 ♥</span></p>
                 </div>
             </div>
