@@ -163,7 +163,7 @@ function ticketsHabilitados() {
 }
 
 function formatearCuentaRegresiva(msRestantes) {
-    if (msRestantes <= 0) return 'Tickets habilitados.';
+    if (msRestantes <= 0) return 'Nuestros tickets de amor ya estan listos.';
 
     const totalSegundos = Math.floor(msRestantes / 1000);
     const dias = Math.floor(totalSegundos / 86400);
@@ -178,7 +178,7 @@ function formatearCuentaRegresiva(msRestantes) {
         `${String(segundos).padStart(2, '0')}s`,
     ];
 
-    return `Se habilitan en ${partes.join(' ')}`;
+    return `Falta ${partes.join(' ')} para abrir nuestros tickets de amor.`;
 }
 
 function actualizarEstadoTickets() {
@@ -187,14 +187,13 @@ function actualizarEstadoTickets() {
     const habilitados = ticketsHabilitados();
 
     if (estado) {
-        estado.textContent = habilitados
-            ? 'Tickets habilitados.'
-            : 'Bloqueados hasta el 12 de abril a las 12:00.';
+        estado.textContent = 'Bloqueados hasta el 12 de abril a las 12:00.';
+        estado.classList.toggle('hidden', habilitados);
     }
 
     if (contador) {
         contador.textContent = habilitados
-            ? 'Ya puedes canjearlos.'
+            ? 'Ya puedes canjearlos, mi amor.'
             : formatearCuentaRegresiva(FECHA_HABILITACION_TICKETS.getTime() - Date.now());
     }
 }
@@ -205,11 +204,22 @@ function renderTickets() {
     const usados = getUsados();
     const habilitados = ticketsHabilitados();
 
+    if (!habilitados) {
+        grid.innerHTML = `
+        <article class="col-span-1 md:col-span-3 bg-card border border-pink-100 rounded-2xl p-10 text-center shadow-lg">
+            <p class="text-[11px] font-semibold tracking-widest uppercase text-linea/80">Tickets</p>
+            <h3 class="mt-2 text-xl md:text-2xl font-semibold text-titulo">No disponibles por ahora</h3>
+            <p class="mt-3 text-sm text-parrafo leading-relaxed max-w-md mx-auto">
+                La sorpresa sigue guardada. Se desbloquearan automaticamente en la fecha especial.
+            </p>
+        </article>`;
+        return;
+    }
+
     grid.innerHTML = TICKETS.map(t => {
         const usado = usados.includes(t.id);
-        const bloqueado = !habilitados;
         return `
-        <article class="itin-card cupon-card ${usado ? 'opacity-50 grayscale' : ''} ${bloqueado ? 'cupon-card-bloqueada' : ''}" data-delay="${(t.id - 1) * 120}">
+        <article class="itin-card cupon-card ${usado ? 'opacity-50 grayscale' : ''}" data-delay="${(t.id - 1) * 120}">
             
             <div class="cupon-stub">
                 <div class="text-4xl mb-2 drop-shadow-sm transform transition-transform hover:scale-110">${t.emoji}</div>
@@ -229,18 +239,11 @@ function renderTickets() {
                 </div>
                 
                 <div class="mt-4">
-                    ${bloqueado
-                ? `<button disabled class="rounded-full px-6 py-2 text-xs font-bold bg-titulo/30 text-white/70 cursor-not-allowed w-full uppercase tracking-wider">
-                            Bloqueado
-                           </button>
-                           <p class="mt-2 text-[10px] font-semibold tracking-widest uppercase text-linea/70 text-center">
-                            Disponible pronto
-                           </p>`
-                : !usado
-                    ? `<button onclick="abrirModalTicket(${t.id})" class="rounded-full px-6 py-2 text-xs font-bold bg-boton text-white hover:scale-105 hover:shadow-lg transition-all cursor-pointer w-full uppercase tracking-wider">
+                    ${!usado
+                ? `<button onclick="abrirModalTicket(${t.id})" class="rounded-full px-6 py-2 text-xs font-bold bg-boton text-white hover:scale-105 hover:shadow-lg transition-all cursor-pointer w-full uppercase tracking-wider">
                             Canjear ♥
                            </button>`
-                    : `<button onclick="reactivarTicket(${t.id})" class="rounded-full px-6 py-2 text-xs font-bold border-2 border-linea text-acento hover:bg-pink-50 transition-all cursor-pointer w-full uppercase tracking-wider">
+                : `<button onclick="reactivarTicket(${t.id})" class="rounded-full px-6 py-2 text-xs font-bold border-2 border-linea text-acento hover:bg-pink-50 transition-all cursor-pointer w-full uppercase tracking-wider">
                             Reactivar
                            </button>`
             }
